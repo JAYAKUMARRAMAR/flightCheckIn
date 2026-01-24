@@ -10,7 +10,14 @@ export class CheckinService {
 
   private reservationData?: Reservation;
 
-  private apiUrl = 'http://localhost:8080/flightreservation/reservations';
+  private apiUrl = this.getApiUrl();
+
+  private getApiUrl(): string {
+    const baseUrl = typeof window !== 'undefined' && window.location.hostname === 'localhost'
+      ? 'http://localhost:8080'
+      : `${window.location.protocol}//${window.location.hostname}:8080`;
+    return `${baseUrl}/flightreservation/reservations`;
+  }
 
   constructor(private http: HttpClient) {}
 
